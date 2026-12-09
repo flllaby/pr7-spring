@@ -22,13 +22,25 @@ public class DatasetFormController {
                              @RequestParam(required = false) String phone,
                              @RequestParam(required = false) String pussport,
                              @RequestParam(required = false) Integer course,
-                             @RequestParam(required = false) Long userId) {
+                             @RequestParam(required = false) String userId) {
+
         Dataset dataset = new Dataset();
         dataset.setSnils(snils);
         dataset.setPhone(phone);
         dataset.setPussport(pussport);
         dataset.setCourse(course);
-        dataset.setUserId(userId);
+
+        // Безопасное преобразование userId
+        if (userId != null && !userId.trim().isEmpty()) {
+            try {
+                dataset.setUserId(Long.parseLong(userId.trim()));
+            } catch (NumberFormatException e) {
+                dataset.setUserId(null);
+            }
+        } else {
+            dataset.setUserId(null);
+        }
+
         datasetRepository.save(dataset);
         return "redirect:/datasets";
     }
@@ -62,18 +74,42 @@ public class DatasetFormController {
     }
 
     @PostMapping("/update")
-    public String updateDataset(@RequestParam Long id,
+    public String updateDataset(@RequestParam(required = false) String id, // String вместо Long
                                 @RequestParam(required = false) String snils,
                                 @RequestParam(required = false) String phone,
                                 @RequestParam(required = false) String pussport,
                                 @RequestParam(required = false) Integer course,
-                                @RequestParam(required = false) Long userId) {
-        Dataset dataset = datasetRepository.findById(id).orElse(new Dataset());
+                                @RequestParam(required = false) String userId) { // String вместо Long
+
+        // Безопасное преобразование id
+        if (id == null || id.trim().isEmpty()) {
+            return "redirect:/datasets"; // если id нет, просто возвращаемся
+        }
+
+        Long parsedId;
+        try {
+            parsedId = Long.parseLong(id.trim());
+        } catch (NumberFormatException e) {
+            return "redirect:/datasets";
+        }
+
+        Dataset dataset = datasetRepository.findById(parsedId).orElse(new Dataset());
         dataset.setSnils(snils);
         dataset.setPhone(phone);
         dataset.setPussport(pussport);
         dataset.setCourse(course);
-        dataset.setUserId(userId);
+
+        // Безопасное преобразование userId
+        if (userId != null && !userId.trim().isEmpty()) {
+            try {
+                dataset.setUserId(Long.parseLong(userId.trim()));
+            } catch (NumberFormatException e) {
+                dataset.setUserId(null);
+            }
+        } else {
+            dataset.setUserId(null);
+        }
+
         datasetRepository.save(dataset);
         return "redirect:/datasets";
     }
