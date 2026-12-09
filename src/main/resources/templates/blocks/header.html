@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<header class="main-header">
+    <h1>МОСКОВСКИЙ ПРИБОРОСТРОИТЕЛЬНЫЙ ТЕХНИКУМ</h1>
+    <nav>
+        <ul>
+            <li><a href="/">Главная</a></li>
+
+            <li sec:authorize="isAuthenticated()">
+                <a href="/users">Пользователи</a>
+            </li>
+            <li sec:authorize="isAuthenticated()">
+                <a href="/groups">Группы</a>
+            </li>
+            <li sec:authorize="isAuthenticated()">
+                <a href="/disciplines">Дисциплины</a>
+            </li>
+            <li sec:authorize="isAuthenticated()">
+                <a href="/finances">Финансы</a>
+            </li>
+            <li sec:authorize="isAuthenticated()">
+                <a href="/datasets">Личные данные</a>
+            </li>
+
+            <li sec:authorize="hasAnyAuthority('TEACHER', 'ADMIN')">
+                <a href="/teachings">Преподавание</a>
+            </li>
+            <li sec:authorize="hasAnyAuthority('TEACHER', 'ADMIN')">
+                <a href="/enrollments">Успеваемость</a>
+            </li>
+            <li sec:authorize="hasAnyAuthority('TEACHER', 'ADMIN')">
+                <a href="/roles">Роли</a>
+            </li>
+
+            <li sec:authorize="hasAuthority('ADMIN')">
+                <a href="/admin/users">Админ панель</a>
+            </li>
+
+            <li sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" style="background:none;border:none;color:black;font-weight:bold;cursor:pointer;padding:8px 15px;font-size:18px;">
+                        Выйти
+                    </button>
+                </form>
+            </li>
+
+            <li sec:authorize="!isAuthenticated()">
+                <a href="/login">Войти</a>
+            </li>
+            <li sec:authorize="!isAuthenticated()">
+                <a href="/register">Регистрация</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+</body>
+</html>

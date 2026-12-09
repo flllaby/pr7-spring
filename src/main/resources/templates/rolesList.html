@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Роли - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h2 class="page-title">Управление ролями</h2>
+
+    <div class="search-card">
+        <h3>Поиск по ID</h3>
+        <form action="/roles/search/id" method="get" class="search-form">
+            <input type="number" name="id" placeholder="Введите ID">
+            <button type="submit">Найти</button>
+        </form>
+
+        <h3 style="margin-top: 15px;">Поиск по названию</h3>
+        <form action="/roles/search/name" method="get" class="search-form">
+            <input type="text" name="name" placeholder="Введите название роли">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <div class="add-card">
+        <h3>Добавить роль</h3>
+        <form action="/roles/add" method="post" class="add-form">
+            <input type="text" name="name" placeholder="Название роли" required>
+            <button type="submit">Добавить</button>
+        </form>
+    </div>
+
+    <a href="/roles" class="btn-show-all">Показать всех</a>
+
+    <div th:if="${searchParam}" class="alert-info">
+        Результаты поиска по запросу: <span th:text="${searchParam}"></span>
+    </div>
+
+    <div th:if="${roles != null and !roles.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название роли</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="role : ${roles}">
+                <td th:text="${role.id}"></td>
+                <td th:text="${role.name}"></td>
+                <td>
+                    <form action="/roles/update" method="post" class="update-form">
+                        <input type="hidden" name="id" th:value="${role.id}">
+                        <input type="text" name="name" th:value="${role.name}" required>
+                        <button type="submit" class="btn-update">Обновить</button>
+                    </form>
+                    <form action="/roles/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${role.id}">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${roles != null and roles.isEmpty()}">
+        <p>Ничего не найдено</p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2026 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

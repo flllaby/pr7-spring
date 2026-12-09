@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Финансы - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h2 class="page-title">Управление финансами</h2>
+
+    <div class="search-card">
+        <h3>Поиск по ID</h3>
+        <form action="/finances/search/id" method="get" class="search-form">
+            <input type="number" name="id" placeholder="Введите ID">
+            <button type="submit">Найти</button>
+        </form>
+
+        <h3 style="margin-top: 15px;">Поиск по сумме</h3>
+        <form action="/finances/search/amount" method="get" class="search-form">
+            <input type="text" name="amount" placeholder="Введите сумму">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <div class="add-card">
+        <h3>Добавить финансы</h3>
+        <form action="/finances/add" method="post" class="add-form">
+            <input type="text" name="colVoDeneg" placeholder="Сумма" required>
+            <button type="submit">Добавить</button>
+        </form>
+    </div>
+
+    <a href="/finances" class="btn-show-all">Показать всех</a>
+
+    <div th:if="${searchParam}" class="alert-info">
+        Результаты поиска по запросу: <span th:text="${searchParam}"></span>
+    </div>
+
+    <div th:if="${finances != null and !finances.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Сумма</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="finans : ${finances}">
+                <td th:text="${finans.idFinans}"></td>
+                <td th:text="${finans.colVoDeneg}"></td>
+                <td>
+                    <form action="/finances/update" method="post" class="update-form">
+                        <input type="hidden" name="id" th:value="${finans.idFinans}">
+                        <input type="text" name="colVoDeneg" th:value="${finans.colVoDeneg}" required>
+                        <button type="submit" class="btn-update">Обновить</button>
+                    </form>
+                    <form action="/finances/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${finans.idFinans}">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${finances != null and finances.isEmpty()}">
+        <p>Ничего не найдено</p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2026 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

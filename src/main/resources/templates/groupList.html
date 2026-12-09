@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Группы - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h2 class="page-title">Управление группами</h2>
+
+    <div class="search-card">
+        <h3>Поиск по ID</h3>
+        <form action="/groups/search/id" method="get" class="search-form">
+            <input type="number" name="id" placeholder="Введите ID">
+            <button type="submit">Найти</button>
+        </form>
+
+        <h3 style="margin-top: 15px;">Поиск по названию</h3>
+        <form action="/groups/search/name" method="get" class="search-form">
+            <input type="text" name="groupName" placeholder="Введите название группы">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <div class="add-card">
+        <h3>Добавить группу</h3>
+        <form action="/groups/add" method="post" class="add-form">
+            <input type="text" name="groupName" placeholder="Название группы" required>
+            <input type="number" name="course" placeholder="Курс">
+            <input type="number" name="yearOfStudy" placeholder="Год обучения">
+            <button type="submit">Добавить</button>
+        </form>
+    </div>
+
+    <a href="/groups" class="btn-show-all">Показать всех</a>
+
+    <div th:if="${searchParam}" class="alert-info">
+        Результаты поиска по запросу: <span th:text="${searchParam}"></span>
+    </div>
+
+    <div th:if="${groups != null and !groups.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название группы</th>
+                <th>Курс</th>
+                <th>Год обучения</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="group : ${groups}">
+                <td th:text="${group.id}"></td>
+                <td th:text="${group.groupName}"></td>
+                <td th:text="${group.course}"></td>
+                <td th:text="${group.yearOfStudy}"></td>
+                <td>
+                    <form action="/groups/update" method="post" class="update-form">
+                        <input type="hidden" name="id" th:value="${group.id}">
+                        <input type="text" name="groupName" th:value="${group.groupName}" size="10" required>
+                        <input type="number" name="course" th:value="${group.course}" size="3">
+                        <input type="number" name="yearOfStudy" th:value="${group.yearOfStudy}" size="4">
+                        <button type="submit" class="btn-update">Обновить</button>
+                    </form>
+                    <form action="/groups/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${group.id}">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${groups != null and groups.isEmpty()}">
+        <p>Ничего не найдено</p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2026 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

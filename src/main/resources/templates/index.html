@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>MPT - Университетская система</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="hero-section">
+    <p class="hero-title">МОСКОВСКИЙ ПРИБОРОСТРОИТЕЛЬНЫЙ ТЕХНИКУМ</p>
+    <p class="hero-subtitle">Ты в "хорошей" компании!</p>
+</div>
+
+<main class="cards-container">
+    <article class="card">
+        <h2>Беспилотные авиационные системы</h2>
+        <p>Овладей небом! Управляй дроном, разрабатывай технологии и открывай новые горизонты авиации</p>
+    </article>
+
+    <article class="card">
+        <h2>IT-технологии</h2>
+        <p>Стань частью цифровой революции! Программирование, кибербезопасность, работа с данными — у нас есть всё, чтобы сделать из тебя востребованного IT-специалиста!</p>
+    </article>
+
+    <article class="card">
+        <h2>Юриспруденция</h2>
+        <p>Защити закон и порядок! Стань профессионалом в области права, научись отстаивать справедливость и помогать людям</p>
+    </article>
+</main>
+
+<footer class="main-footer">
+    <p>&copy; 2026 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

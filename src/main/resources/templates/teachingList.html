@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Преподавание - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h2 class="page-title">Управление преподаванием</h2>
+
+    <div class="search-card">
+        <h3>Поиск по ID</h3>
+        <form action="/teachings/search/id" method="get" class="search-form">
+            <input type="number" name="id" placeholder="Введите ID">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <div class="add-card">
+        <h3>Добавить запись о преподавании</h3>
+        <form action="/teachings/add" method="post" class="add-form">
+            <input type="number" name="academicYear" placeholder="Год">
+            <input type="number" name="teacherId" placeholder="ID учителя">
+            <input type="number" name="groupId" placeholder="ID группы">
+            <input type="number" name="disciplineId" placeholder="ID дисциплины">
+            <button type="submit">Добавить</button>
+        </form>
+    </div>
+
+    <a href="/teachings" class="btn-show-all">Показать всех</a>
+
+    <div th:if="${searchParam}" class="alert-info">
+        Результаты поиска по запросу: <span th:text="${searchParam}"></span>
+    </div>
+
+    <div th:if="${teachings != null and !teachings.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Academic Year</th>
+                <th>Teacher ID</th>
+                <th>Group ID</th>
+                <th>Discipline ID</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="teaching : ${teachings}">
+                <td th:text="${teaching.id}"></td>
+                <td th:text="${teaching.academicYear}"></td>
+                <td th:text="${teaching.teacherId}"></td>
+                <td th:text="${teaching.groupId}"></td>
+                <td th:text="${teaching.disciplineId}"></td>
+                <td>
+                    <form action="/teachings/update" method="post" class="update-form">
+                        <input type="hidden" name="id" th:value="${teaching.id}">
+                        <input type="number" name="academicYear" th:value="${teaching.academicYear}" size="4">
+                        <input type="number" name="teacherId" th:value="${teaching.teacherId}" size="3">
+                        <input type="number" name="groupId" th:value="${teaching.groupId}" size="3">
+                        <input type="number" name="disciplineId" th:value="${teaching.disciplineId}" size="3">
+                        <button type="submit" class="btn-update">Обновить</button>
+                    </form>
+                    <form action="/teachings/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${teaching.id}">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${teachings != null and teachings.isEmpty()}">
+        <p>Ничего не найдено</p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2026 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

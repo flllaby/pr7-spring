@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ панель - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h2 class="page-title">Управление пользователями (Админ панель)</h2>
+
+    <div th:if="${users != null and !users.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Роль</th>
+                <th>Активен</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.username}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.role != null ? user.role.name : 'Нет'}"></td>
+                <td th:text="${user.active ? 'Да' : 'Нет'}"></td>
+                <td>
+                    <a th:href="'/admin/users/' + ${user.id}" class="btn-update">Просмотр</a>
+                    <a th:href="'/admin/users/' + ${user.id} + '/edit'" class="btn-update">Редактировать</a>
+                    <form action="/admin/users/delete" method="post" style="display:inline;">
+                        <input type="hidden" name="id" th:value="${user.id}">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Удалить пользователя?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${users == null or users.isEmpty()}">
+        <p>Нет пользователей</p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2026 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

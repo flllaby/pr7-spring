@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h1 class="page-title">Регистрация</h1>
+
+    <div th:if="${error}" style="color:red; background:#ffeeee; padding:15px; border-radius:5px; margin-bottom:20px;">
+        <span th:text="${error}"></span>
+    </div>
+
+    <div class="add-card">
+        <form th:action="@{/register}" method="post">
+            <div style="margin-bottom:15px;">
+                <label>Логин:</label>
+                <input type="text" name="username" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>Email:</label>
+                <input type="email" name="email" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+            </div>
+            <div style="margin-bottom:15px;">
+                <label>Пароль:</label>
+                <input type="password" name="password" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+            </div>
+            <button type="submit" style="background:rgb(22,117,43); color:white; padding:10px 30px; border:none; border-radius:5px; cursor:pointer; font-size:16px;">
+                Зарегистрироваться
+            </button>
+        </form>
+        <p style="margin-top:15px;"><a href="/login">Уже есть аккаунт? Войти</a></p>
+        <p><a href="/">На главную</a></p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2024 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

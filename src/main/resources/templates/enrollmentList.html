@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Успеваемость - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h2 class="page-title">Управление успеваемостью</h2>
+
+    <div class="search-card">
+        <h3>Поиск по ID</h3>
+        <form action="/enrollments/search/id" method="get" class="search-form">
+            <input type="number" name="id" placeholder="Введите ID">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <div class="add-card">
+        <h3>Добавить запись об успеваемости</h3>
+        <form action="/enrollments/add" method="post" class="add-form">
+            <input type="number" name="grade" placeholder="Оценка">
+            <input type="date" name="examDate" placeholder="Дата экзамена">
+            <input type="number" name="semester" placeholder="Семестр">
+            <input type="number" name="studentId" placeholder="ID студента">
+            <input type="number" name="disciplineId" placeholder="ID дисциплины">
+            <button type="submit">Добавить</button>
+        </form>
+    </div>
+
+    <a href="/enrollments" class="btn-show-all">Показать всех</a>
+
+    <div th:if="${searchParam}" class="alert-info">
+        Результаты поиска по запросу: <span th:text="${searchParam}"></span>
+    </div>
+
+    <div th:if="${enrollments != null and !enrollments.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Grade</th>
+                <th>Exam Date</th>
+                <th>Semester</th>
+                <th>Student ID</th>
+                <th>Discipline ID</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="enrollment : ${enrollments}">
+                <td th:text="${enrollment.id}"></td>
+                <td th:text="${enrollment.grade}"></td>
+                <td th:text="${enrollment.examDate}"></td>
+                <td th:text="${enrollment.semester}"></td>
+                <td th:text="${enrollment.studentId}"></td>
+                <td th:text="${enrollment.disciplineId}"></td>
+                <td>
+                    <form action="/enrollments/update" method="post" class="update-form">
+                        <input type="hidden" name="id" th:value="${enrollment.id}">
+                        <input type="number" name="grade" th:value="${enrollment.grade}" size="2">
+                        <input type="date" name="examDate" th:value="${enrollment.examDate}" size="10">
+                        <input type="number" name="semester" th:value="${enrollment.semester}" size="2">
+                        <input type="number" name="studentId" th:value="${enrollment.studentId}" size="3">
+                        <input type="number" name="disciplineId" th:value="${enrollment.disciplineId}" size="3">
+                        <button type="submit" class="btn-update">Обновить</button>
+                    </form>
+                    <form action="/enrollments/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${enrollment.id}">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${enrollments != null and enrollments.isEmpty()}">
+        <p>Ничего не найдено</p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2024 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>

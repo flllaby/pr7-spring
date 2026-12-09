@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Дисциплины - MPT</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="blocks/header :: header"></div>
+
+<div class="container">
+    <h2 class="page-title">Управление дисциплинами</h2>
+
+    <div class="search-card">
+        <h3>Поиск по ID</h3>
+        <form action="/disciplines/search/id" method="get" class="search-form">
+            <input type="number" name="id" placeholder="Введите ID">
+            <button type="submit">Найти</button>
+        </form>
+
+        <h3 style="margin-top: 15px;">Поиск по названию</h3>
+        <form action="/disciplines/search/name" method="get" class="search-form">
+            <input type="text" name="disciplineName" placeholder="Введите название дисциплины">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+
+    <div class="add-card">
+        <h3>Добавить дисциплину</h3>
+        <form action="/disciplines/add" method="post" class="add-form">
+            <input type="text" name="disciplineName" placeholder="Название" required>
+            <input type="number" name="hoursTotal" placeholder="Часов всего">
+            <textarea name="description" placeholder="Описание" rows="2" cols="30"></textarea>
+            <button type="submit">Добавить</button>
+        </form>
+    </div>
+
+    <a href="/disciplines" class="btn-show-all">Показать всех</a>
+
+    <div th:if="${searchParam}" class="alert-info">
+        Результаты поиска по запросу: <span th:text="${searchParam}"></span>
+    </div>
+
+    <div th:if="${disciplines != null and !disciplines.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Часов всего</th>
+                <th>Описание</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="discipline : ${disciplines}">
+                <td th:text="${discipline.id}"></td>
+                <td th:text="${discipline.disciplineName}"></td>
+                <td th:text="${discipline.hoursTotal}"></td>
+                <td th:text="${discipline.description}"></td>
+                <td>
+                    <form action="/disciplines/update" method="post" class="update-form">
+                        <input type="hidden" name="id" th:value="${discipline.id}">
+                        <input type="text" name="disciplineName" th:value="${discipline.disciplineName}" size="10" required>
+                        <input type="number" name="hoursTotal" th:value="${discipline.hoursTotal}" size="3">
+                        <input type="text" name="description" th:value="${discipline.description}" size="15">
+                        <button type="submit" class="btn-update">Обновить</button>
+                    </form>
+                    <form action="/disciplines/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${discipline.id}">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Удалить?')">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${disciplines != null and disciplines.isEmpty()}">
+        <p>Ничего не найдено</p>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <p>&copy; 2026 Московский Приборостроительный Техникум</p>
+</footer>
+</body>
+</html>
