@@ -86,7 +86,7 @@ public class DatasetFormController {
             return "redirect:/datasets"; // если id нет, просто возвращаемся
         }
 
-        Long parsedId;
+        long parsedId;
         try {
             parsedId = Long.parseLong(id.trim());
         } catch (NumberFormatException e) {
